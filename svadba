@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елена &amp; Дмитрий • 20 сентября 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Great+Vibes&amp;display=swap');
+        
+        :root {
+            --gold: #d4af77;
+        }
+        
+        .tail-container {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.45)), 
+                              url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .section-divider {
+            position: relative;
+            height: 80px;
+        }
+        
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+        
+        .section-divider::after {
+            content: '❤';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            color: var(--gold);
+            background: #f8f1e9;
+            padding: 0 20px;
+        }
+        
+        .countdown-box {
+            background: rgba(255,255,255,0.95);
+            border: 3px solid #d4af77;
+            box-shadow: 0 10px 30px rgba(212,175,119,0.2);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #d4af77;
+            box-shadow: 0 0 0 4px rgba(212,175,119,0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d4af77;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="tail-container bg-[#f8f1e9] text-[#3a2f2f]">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-[#d4af77]/30">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#d4af77] flex items-center justify-center text-white text-xl">💍</div>
+                <span class="script-font text-3xl text-[#d4af77]">Елена &amp; Дмитрий</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest">
+                <a href="#date" class="nav-link font-medium">Дата</a>
+                <a href="#venue" class="nav-link font-medium">Место</a>
+                <a href="#timer" class="nav-link font-medium">Обратный отсчёт</a>
+                <a href="#wishes" class="nav-link font-medium">Пожелания</a>
+                <a href="#rsvp" class="nav-link font-medium">Анкета гостя</a>
+            </div>
+            
+            <a href="#rsvp" 
+               class="bg-[#d4af77] hover:bg-[#c9a66b] text-white px-6 py-3 rounded-full text-sm font-medium transition-all">
+                Подтвердить участие
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO / ВХОДНАЯ ЧАСТЬ -->
+    <header class="hero-bg h-screen flex items-center justify-center text-white relative">
+        <div class="text-center px-6 max-w-3xl">
+            <div class="inline-block px-8 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-8 text-sm tracking-widest">
+                20 • 09 • 2026
+            </div>
+            
+            <h1 class="script-font text-8xl md:text-[120px] leading-none mb-6 text-white drop-shadow-lg">
+                Елена &amp; Дмитрий
+            </h1>
+            
+            <p class="text-2xl md:text-3xl mb-12 font-light tracking-wider">Мы счастливы пригласить вас на нашу свадьбу</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#rsvp" 
+                   class="bg-white text-[#3a2f2f] hover:bg-[#f8f1e9] px-10 py-5 rounded-full text-lg font-medium transition-all inline-block">
+                    Подтвердить участие
+                </a>
+                <a href="#date" 
+                   class="border-2 border-white hover:bg-white/10 px-10 py-5 rounded-full text-lg font-medium transition-all inline-block">
+                    Узнать дату
+                </a>
+            </div>
+            
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="text-xs tracking-widest mb-3">Прокрутите вниз</div>
+                <div class="w-px h-12 bg-white/60 animate-pulse"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
+    <div class="section-divider bg-[#f8f1e9]"></div>
+
+    <!-- ДАТА И КАЛЕНДАРЬ -->
+    <section id="date" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl script-font text-[#d4af77]">Сохраните дату</h2>
+                <div class="mt-3 w-24 h-px bg-[#d4af77]/40 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Большой календарь -->
+                <div class="bg-[#f8f1e9] border border-[#d4af77]/30 rounded-3xl p-10 text-center">
+                    <div class="text-[#d4af77] text-7xl mb-6">📅</div>
+                    <div class="text-8xl font-bold text-[#3a2f2f]">20</div>
+                    <div class="text-4xl mt-1 mb-6">сентября</div>
+                    <div class="text-6xl script-font text-[#d4af77]">2026</div>
+                    
+                    <div class="my-10 h-px bg-gradient-to-r from-transparent via-[#d4af77]/50 to-transparent"></div>
+                    
+                    <p class="text-2xl font-light leading-relaxed">
+                        Суббота<br>
+                        <span class="text-[#d4af77]">В 16:00</span>
+                    </p>
+                    
+                    <div class="mt-8 text-sm uppercase tracking-widest text-[#3a2f2f]/70">
+                        Мы очень ждём вас в этот особенный день
+                    </div>
+                </div>
+                
+                <!-- Слова и детали -->
+                <div class="space-y-8 text-lg">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl text-[#d4af77]">💍</div>
+                        <div>
+                            <h3 class="font-medium text-xl mb-1">Церемония</h3>
+                            <p class="text-[#3a2f2f]/80">Регистрация брака и свадебный обряд в красивом саду</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl text-[#d4af77]">🍷</div>
+                        <div>
+                            <h3 class="font-medium text-xl mb-1">Банкет</h3>
+                            <p class="text-[#3a2f2f]/80">Праздничный ужин, танцы и самые тёплые слова до позднего вечера</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl text-[#d4af77]">🎉</div>
+                        <div>
+                            <h3 class="font-medium text-xl mb-1">Ваш день</h3>
+                            <p class="text-[#3a2f2f]/80">Мы хотим, чтобы этот день стал незабываемым для всех нас</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
+    <div class="section-divider bg-white"></div>
+
+    <!-- МЕСТО ПРОВЕДЕНИЯ -->
+    <section id="venue" class="py-20 bg-[#f8f1e9]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <img src="https://picsum.photos/id/1016/1200/800" 
+                         class="rounded-3xl shadow-2xl w-full" alt="Место проведения">
+                </div>
+                
+                <div class="md:col-span-5">
+                    <h2 class="script-font text-6xl text-[#d4af77] mb-6">Место</h2>
+                    <p class="text-3xl font-light mb-8">Ресторан «Венеция»</p>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <div class="uppercase text-xs tracking-widest mb-1 text-[#d4af77]">Адрес</div>
+                            <p class="text-xl">Санкт-Петербург, Петергофское шоссе, 51</p>
+                        </div>
+                        
+                        <div>
+                            <div class="uppercase text-xs tracking-widest mb-1 text-[#d4af77]">Как добраться</div>
+                            <p class="text-lg text-[#3a2f2f]/80">
+                                От станции метро «Проспект Ветеранов» — 15 минут на такси<br>
+                                Бесплатная парковка на территории
+                            </p>
+                        </div>
+                        
+                        <div class="pt-6 border-t border-[#d4af77]/30">
+                            <a href="https://yandex.ru/maps" target="_blank"
+                               class="inline-flex items-center gap-3 text-[#d4af77] hover:text-[#c9a66b]">
+                                <span class="text-2xl">📍</span>
+                                <span class="text-xl">Открыть карту</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
+    <div class="section-divider bg-[#f8f1e9]"></div>
+
+    <!-- ТАЙМЕР -->
+    <section id="timer" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="script-font text-6xl text-[#d4af77] mb-4">До нашей свадьбы осталось</h2>
+            <p class="text-xl text-[#3a2f2f]/70 mb-16">Мы считаем каждый день ❤️</p>
+            
+            <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
+                <!-- Заполняется JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
+    <div class="section-divider bg-white"></div>
+
+    <!-- ПОЖЕЛАНИЯ -->
+    <section id="wishes" class="py-20 bg-[#f8f1e9]">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="script-font text-6xl text-[#d4af77]">Пожелания</h2>
+                <p class="mt-3 text-xl">Оставьте нам тёплые слова</p>
+            </div>
+            
+            <!-- Примеры пожеланий -->
+            <div id="wishes-list" class="space-y-8 mb-16">
+                <!-- Заполняется JS при загрузке -->
+            </div>
+            
+            <!-- Форма пожелания -->
+            <div class="bg-white rounded-3xl p-10 shadow-lg">
+                <form id="wish-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm uppercase tracking-widest mb-2">Ваше имя</label>
+                        <input type="text" id="wish-name" 
+                               class="form-input w-full border border-[#d4af77]/30 rounded-2xl px-6 py-4 text-lg focus:outline-none" 
+                               placeholder="Анна Иванова" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm uppercase tracking-widest mb-2">Ваше пожелание</label>
+                        <textarea id="wish-text" rows="4"
+                                  class="form-input w-full border border-[#d4af77]/30 rounded-2xl px-6 py-4 text-lg focus:outline-none resize-none"
+                                  placeholder="Дорогие Елена и Дмитрий..." required></textarea>
+                    </div>
+                    <button type="submit"
+                            class="w-full bg-[#d4af77] hover:bg-[#c9a66b] text-white py-5 rounded-2xl text-xl transition-all">
+                        Отправить пожелание
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДЕКОРАТИВНАЯ ЛИНИЯ -->
+    <div class="section-divider bg-[#f8f1e9]"></div>
+
+    <!-- АНКЕТА ГОСТЯ -->
+    <section id="rsvp" class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="script-font text-6xl text-[#d4af77]">Анкета гостя</h2>
+                <p class="mt-4 text-2xl">Будем очень рады видеть вас!</p>
+            </div>
+            
+            <form id="rsvp-form" class="space-y-10 bg-[#f8f1e9] p-12 rounded-3xl">
+                <!-- ФИО -->
+                <div>
+                    <label class="block text-sm uppercase tracking-widest mb-3">Фамилия, имя и отчество</label>
+                    <input type="text" id="guest-name" 
+                           class="form-input w-full px-8 py-6 text-xl border border-[#d4af77]/30 rounded-3xl" 
+                           placeholder="Иванов Иван Иванович" required>
+                </div>
+                
+                <!-- Будете ли присутствовать -->
+                <div>
+                    <label class="block text-sm uppercase tracking-widest mb-4">Будете ли вы присутствовать?</label>
+                    <div class="flex gap-6">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="attendance" value="yes" class="w-6 h-6 accent-[#d4af77]" required>
+                            <span class="text-2xl">Да, обязательно!</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="attendance" value="no" class="w-6 h-6 accent-[#d4af77]">
+                            <span class="text-2xl">К сожалению, нет</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- В каком составе -->
+                <div>
+                    <label class="block text-sm uppercase tracking-widest mb-3">В каком составе вы будете?</label>
+                    <select id="composition" 
+                            class="form-input w-full px-8 py-6 text-xl border border-[#d4af77]/30 rounded-3xl">
+                        <option value="">Выберите...</option>
+                        <option value="1">Я один</option>
+                        <option value="2">Я + супруг/супруга</option>
+                        <option value="3">С семьёй (3 человека)</option>
+                        <option value="4+">С семьёй (4 и более)</option>
+                    </select>
+                </div>
+                
+                <!-- Предпочтения -->
+                <div>
+                    <label class="block text-sm uppercase tracking-widest mb-4">Ваши предпочтения по меню</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="flex items-center gap-3 cursor-pointer p-4 border border-[#d4af77]/20 rounded-2xl hover:border-[#d4af77]">
+                            <input type="checkbox" class="w-5 h-5 accent-[#d4af77]" value="meat">
+                            <span>Мясное</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-4 border border-[#d4af77]/20 rounded-2xl hover:border-[#d4af77]">
+                            <input type="checkbox" class="w-5 h-5 accent-[#d4af77]" value="fish">
+                            <span>Рыбное</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-4 border border-[#d4af77]/20 rounded-2xl hover:border-[#d4af77]">
+                            <input type="checkbox" class="w-5 h-5 accent-[#d4af77]" value="veg">
+                            <span>Вегетарианское</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer p-4 border border-[#d4af77]/20 rounded-2xl hover:border-[#d4af77]">
+                            <input type="checkbox" class="w-5 h-5 accent-[#d4af77]" value="kids">
+                            <span>Детское меню</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit"
+                        class="w-full bg-[#3a2f2f] hover:bg-black text-white py-7 rounded-3xl text-2xl font-medium transition-all">
+                    Отправить анкету
+                </button>
+                
+                <p class="text-center text-xs text-[#3a2f2f]/50">Данные будут обработаны только для организации праздника</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#3a2f2f] text-white py-16">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="script-font text-5xl mb-6">Елена &amp; Дмитрий</div>
+            <p class="text-[#d4af77] text-xl">20 сентября 2026 • Санкт-Петербург</p>
+            
+            <div class="my-12 h-px bg-white/10"></div>
+            
+            <div class="text-sm text-white/60">
+                Сайт создан с ❤️ специально для вас<br>
+                Если что-то нужно изменить — напишите мне!
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            // Уже подключено через CDN
+        }
+        
+        // Countdown
+        function startCountdown() {
+            const weddingDate = new Date('2026-09-20T16:00:00').getTime();
+            
+            const countdownEl = document.getElementById('countdown');
+            
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+                
+                if (distance < 0) {
+                    countdownEl.innerHTML = `<div class="text-4xl font-medium">Свадьба уже состоялась! 🎉</div>`;
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                countdownEl.innerHTML = `
+                    <div class="countdown-box p-8 rounded-3xl text-center">
+                        <div class="text-6xl font-bold text-[#3a2f2f]">${days}</div>
+                        <div class="text-xs uppercase tracking-widest mt-2 text-[#d4af77]">дней</div>
+                    </div>
+                    <div class="countdown-box p-8 rounded-3xl text-center">
+                        <div class="text-6xl font-bold text-[#3a2f2f]">${hours}</div>
+                        <div class="text-xs uppercase tracking-widest mt-2 text-[#d4af77]">часов</div>
+                    </div>
+                    <div class="countdown-box p-8 rounded-3xl text-center">
+                        <div class="text-6xl font-bold text-[#3a2f2f]">${minutes}</div>
+                        <div class="text-xs uppercase tracking-widest mt-2 text-[#d4af77]">минут</div>
+                    </div>
+                    <div class="countdown-box p-8 rounded-3xl text-center">
+                        <div class="text-6xl font-bold text-[#3a2f2f]">${seconds}</div>
+                        <div class="text-xs uppercase tracking-widest mt-2 text-[#d4af77]">секунд</div>
+                    </div>
+                `;
+            }
+            
+            setInterval(updateTimer, 1000);
+            updateTimer();
+        }
+        
+        // Fake wishes
+        let wishes = [
+            {
+                name: "Мария Петрова",
+                text: "Дорогие Елена и Дмитрий! Пусть ваша любовь будет такой же яркой, как этот день. Обнимаем!"
+            },
+            {
+                name: "Алексей и Ольга",
+                text: "Счастья вам, ребята! Пусть каждый день будет как этот праздник!"
+            }
+        ];
+        
+        function renderWishes() {
+            const container = document.getElementById('wishes-list');
+            container.innerHTML = '';
+            
+            wishes.forEach(wish => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-8 rounded-3xl shadow';
+                div.innerHTML = `
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-[#d4af77]/10 rounded-2xl flex items-center justify-center text-3xl">💌</div>
+                        <div>
+                            <div class="font-medium">${wish.name}</div>
+                        </div>
+                    </div>
+                    <p class="text-lg italic">"${wish.text}"</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        // Wish form
+        function initWishForm() {
+            const form = document.getElementById('wish-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('wish-name').value;
+                const text = document.getElementById('wish-text').value;
+                
+                if (name && text) {
+                    wishes.unshift({ name, text });
+                    renderWishes();
+                    
+                    // Очистка
+                    form.reset();
+                    
+                    const thanks = document.createElement('div');
+                    thanks.className = 'fixed bottom-8 right-8 bg-[#3a2f2f] text-white px-8 py-4 rounded-2xl shadow-2xl';
+                    thanks.textContent = 'Спасибо! Ваше пожелание добавлено ❤️';
+                    document.body.appendChild(thanks);
+                    
+                    setTimeout(() => thanks.remove(), 3000);
+                }
+            });
+        }
+        
+        // RSVP form
+        function initRSVPForm() {
+            const form = document.getElementById('rsvp-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('guest-name').value;
+                const attendance = document.querySelector('input[name="attendance"]:checked');
+                
+                if (name && attendance) {
+                    const thanks = document.createElement('div');
+                    thanks.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#d4af77] text-white px-12 py-6 rounded-3xl text-2xl shadow-2xl z-50';
+                    thanks.innerHTML = `Спасибо, ${name.split(' ')[0]}!<br>Мы вас ждём ❤️`;
+                    document.body.appendChild(thanks);
+                    
+                    setTimeout(() => {
+                        thanks.remove();
+                        form.reset();
+                    }, 3500);
+                }
+            });
+        }
+        
+        // Инициализация всего
+        window.onload = function() {
+            initTailwind();
+            startCountdown();
+            renderWishes();
+            initWishForm();
+            initRSVPForm();
+            
+            // Плавный скролл для ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
